@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+    <extension-point id="org.jkiss.dbeaver.notifications" name="UI notifications" schema="schema/org.jkiss.dbeaver.notifications.exsd"/>
+    <extension-point id="org.jkiss.dbeaver.ui.propertyConfigurator" name="Property configurator" schema="schema/org.jkiss.dbeaver.ui.propertyConfigurator.exsd"/>
+
+   <extension point="org.eclipse.core.expressions.definitions">
+      <definition id="DBeaverPerspectiveActive">
+          <or>
+              <with variable="selection">
+                  <test property="org.jkiss.dbeaver.core.global.standalone"/>
+              </with>
+              <with variable="activeWorkbenchWindow.activePerspective">
+                  <equals value="org.jkiss.dbeaver.core.perspective"/>
+              </with>
+          </or>
+      </definition>
+       <definition id="LocalWorkspace">
+           <not>
+               <test property="org.jkiss.dbeaver.core.global.distributed"/>
+           </not>
+       </definition>
+   </extension>
+
+    <extension point="org.eclipse.e4.ui.css.core.elementProvider">
+        <provider class="org.jkiss.dbeaver.ui.css.ConElementProvider">
+            <widget class="org.jkiss.dbeaver.ui.ConComposite"/>
+        </provider>
+        <provider class="org.eclipse.ui.internal.forms.css.dom.FormsElementProvider">
+            <widget class="org.jkiss.dbeaver.ui.controls.ExpandableCompositeEx"/>
+        </provider>
+    </extension>
+    <extension point="org.eclipse.e4.ui.css.core.propertyHandler">
+        <!-- Any control handler. Sets background if parent control is ConComposite or has CSS style. -->
+        <handler
+            adapter="org.eclipse.e4.ui.css.swt.dom.ControlElement"
+            composite="false"
+            handler="org.jkiss.dbeaver.ui.css.ConControlElementHandler">
+            <property-name name="background-color"/>
+        </handler>
+        <!-- ConComposite widget handler. -->
+        <handler
+            adapter="org.jkiss.dbeaver.ui.css.ConCompositeElement"
+            composite="true"
+            handler="org.jkiss.dbeaver.ui.css.ConCompositeElementHandler">
+            <property-name name="background-color"/>
+        </handler>
+    </extension>
+
+    <extension point="org.eclipse.ui.newWizards">
+        <category id="org.jkiss.dbeaver.core.new.general" name="%category.org.jkiss.dbeaver.core.new.general.name"/>
+    </extension>
+
+    <extension point="org.eclipse.ui.commands">
+        <category id="org.jkiss.dbeaver.core.database" name="%category.dbconnection.name" description="%category.dbconnection.description"/>
+    </extension>
+
+    <extension point="org.eclipse.ui.contexts">
+        <context
+                id="org.jkiss.dbeaver.ui.perspective"
+                parentId="org.eclipse.ui.contexts.window"
+                name="DBeaver Perspective"
+                description="DBeaver Perspective Context"/>
+    </extension>
+
+    <extension point="org.eclipse.ui.handlers">
+        <handler commandId="org.eclipse.ui.window.openEditorDropDown" class="org.jkiss.dbeaver.ui.CustomWorkbookEditorsHandler">
+            <activeWhen>
+                <and>
+                    <with variable="activeContexts">
+                        <iterate operator="or">
+                            <equals value="org.eclipse.ui.contexts.window"/>
+                        </iterate>
+                    </with>
+                    <with variable="activePart">
+                        <instanceof value="org.eclipse.ui.IWorkbenchPart"/>
+                    </with>
+                </and>
+            </activeWhen>
+        </handler>
+    </extension>
+
+    <extension point="org.eclipse.e4.ui.css.swt.theme">
+        <stylesheet uri="css/e4-dbeaver.css"/>
+        <stylesheet uri="css/e4-dbeaver-widgets.css">
+            <themeid refid="org.eclipse.e4.ui.css.theme.e4_default"/>
+        </stylesheet>
+        <stylesheet uri="css/e4-dark-dbeaver-widgets.css">
+            <themeid refid="org.eclipse.e4.ui.css.theme.e4_dark"/>
+        </stylesheet>
+        <stylesheet uri="css/e4-high_contrast_dbeaver_prefstyle.css">
+            <themeid refid="org.eclipse.e4.ui.css.theme.high-contrast"/>
+        </stylesheet>
+    </extension>
+
+    <extension point="org.eclipse.ui.themes">
+        <themeElementCategory id="org.jkiss.dbeaver.ui.icons" label="%themeElementCategory.org.jkiss.dbeaver.ui.icons.label"/>
+        <!-- Source paints in the SVG artwork are fixed, independent of the active theme. -->
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.default.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.default.label" value="113,113,122"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.secondary.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.secondary.label" value="183,177,173"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.accent.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.accent.label" value="51,135,197"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.tip.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.tip.label" value="20,184,166"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.attention.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.attention.label" value="237,128,0"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.positive.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.positive.label" value="79,161,67"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.important.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.important.label" value="183,120,244"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.danger.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.danger.label" value="244,77,32"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.background.source" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.background.label" value="255,255,255"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.accent.source.type" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.accent.label" value="51,142,204"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.accent.source.unknown" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.accent.label" value="51,139,201"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.accent.source.legacy" isEditable="false"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.accent.label" value="51,136,198"/>
+
+        <!-- Explicit values are required: Eclipse CSS theme resets do not resolve defaultsTo aliases. -->
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.default" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.default.label"
+                         value="113,113,122"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.secondary" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.secondary.label"
+                         value="183,177,173"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.accent" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.accent.label"
+                         value="51,135,197"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.tip" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.tip.label"
+                         value="20,184,166"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.attention" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.attention.label"
+                         value="237,128,0"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.positive" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.positive.label"
+                         value="79,161,67"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.important" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.important.label"
+                         value="183,120,244"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.danger" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.danger.label"
+                         value="244,77,32"/>
+        <colorDefinition id="org.jkiss.dbeaver.ui.icons.background" categoryId="org.jkiss.dbeaver.ui.icons"
+                         label="%colorDefinition.org.jkiss.dbeaver.ui.icons.background.label"
+                         value="255,255,255"/>
+
+        <colorDefinition
+            label="%colorDefinition.org.jkiss.dbeaver.ui.general.color.blue.background.label"
+            categoryId="org.eclipse.ui.workbenchMisc"
+            id="org.jkiss.dbeaver.ui.general.color.blue.background"
+            value="214,232,245"/>
+        <colorDefinition
+            label="%colorDefinition.org.jkiss.dbeaver.ui.general.color.yellow.background.label"
+            categoryId="org.eclipse.ui.workbenchMisc"
+            id="org.jkiss.dbeaver.ui.general.color.yellow.background"
+            value="255,240,204"/>
+        <colorDefinition
+            label="%colorDefinition.org.jkiss.dbeaver.ui.general.color.green.background.label"
+            categoryId="org.eclipse.ui.workbenchMisc"
+            id="org.jkiss.dbeaver.ui.general.color.green.background"
+            value="223,238,219"/>
+
+        <themeElementCategory label="%themeElementCategory.org.jkiss.dbeaver.dbeaver.ui.fonts.label" id="org.jkiss.dbeaver.ui.fonts">
+            <description>%themeElementCategory.org.jkiss.dbeaver.ui.fonts.description</description>
+        </themeElementCategory>
+    
+        <fontDefinition
+                id="org.jkiss.dbeaver.dbeaver.ui.fonts.monospace"
+                categoryId="org.jkiss.dbeaver.ui.fonts"
+                label="%fontDefinition.org.jkiss.dbeaver.ui.fonts.monospace.label"
+                value="Courier New-regular-10">
+            <description>%fontDefinition.org.jkiss.dbeaver.ui.fonts.monospace.description</description>
+            <fontValue os="linux" value="Monospace-regular-10"/>
+            <fontValue os="macosx" value="Courier-regular-13"/>
+        </fontDefinition>
+        <fontDefinition
+                id="org.jkiss.dbeaver.dbeaver.ui.fonts.main"
+                categoryId="org.jkiss.dbeaver.ui.fonts"
+                label="%fontDefinition.org.jkiss.dbeaver.ui.fonts.main.label"
+                value="Segoe UI-regular-9">
+            <description>%fontDefinition.org.jkiss.dbeaver.ui.fonts.main.description</description>
+            <fontValue os="macosx" value="Sans-regular-13"/>
+        </fontDefinition>
+       
+    </extension>
+
+    <extension point="org.jkiss.dbeaver.notifications">
+        <notification id="generic" name="Generic notification" hidden="true"/>
+    </extension>
+</plugin>
